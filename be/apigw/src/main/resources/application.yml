@@ -1,0 +1,30 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: api-gateway
+  zipkin:
+    base-url: http://localhost:9411
+  cloud:
+    gateway:
+      routes:
+        - id: user
+          uri: lb://USER # lb là load balance
+          predicates:
+            - Path=/api/users/**, /api/users, /api/auth/**, /api/auth
+        - id: document
+          uri: lb://DOCUMENT # lb là load balance
+          predicates:
+            - Path=/api/documents/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    fetch-registry: true
+    register-with-eureka: true
+
+
+jwt:
+  signerKey: "0e2e22b863b058b41c523db7531985cf"
+  valid-duration : 600 #second
+  refreshable-duration : 1200 #second

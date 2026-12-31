@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.png
+*.jpg
+debug_test.py
+fix_dll_conflict.py
+test.py
+app.py

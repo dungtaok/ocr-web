@@ -1,0 +1,106 @@
+# Docker Compose tối ưu cho AWS EC2 Free Tier (1 GB RAM)
+# Mặc định chỉ chạy 3 service nhẹ: user, document, apigw (dùng Neon/Supabase Postgres + CloudAMQP + HF Spaces OCR).
+# Chạy trên EC2: docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+# Nếu muốn bật thêm Postgres + RabbitMQ nội bộ để test local:
+#   docker compose -f docker-compose.prod.yml --profile local-infra up -d --build
+
+services:
+  user:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+      args:
+        MODULE: user
+    container_name: ocr-user
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: ${JAVA_OPTS:--Xms64m -Xmx160m -XX:+UseSerialGC}
+      USER_DB_URL: ${USER_DB_URL}
+      USER_DB_USERNAME: ${USER_DB_USERNAME}
+      USER_DB_PASSWORD: ${USER_DB_PASSWORD}
+      JWT_SIGNER_KEY: ${JWT_SIGNER_KEY}
+      EUREKA_ENABLED: "false"
+      ZIPKIN_ENABLED: "false"
+    mem_limit: 256m
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  document:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+      args:
+        MODULE: document
+    container_name: ocr-document
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: ${JAVA_OPTS:--Xms64m -Xmx160m -XX:+UseSerialGC}
+      DOCUMENT_DB_URL: ${DOCUMENT_DB_URL}
+      DOCUMENT_DB_USERNAME: ${DOCUMENT_DB_USERNAME}
+      DOCUMENT_DB_PASSWORD: ${DOCUMENT_DB_PASSWORD}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+      JWT_SIGNER_KEY: ${JWT_SIGNER_KEY}
+      EUREKA_ENABLED: "false"
+      ZIPKIN_ENABLED: "false"
+    mem_limit: 256m
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  apigw:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+      args:
+        MODULE: apigw
+    container_name: ocr-apigw
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: ${JAVA_OPTS:--Xms64m -Xmx140m -XX:+UseSerialGC}
+      USER_SERVICE_URI: http://user:8080
+      DOCUMENT_SERVICE_URI: http://document:8081
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-*}
+      JWT_SIGNER_KEY: ${JWT_SIGNER_KEY}
+      EUREKA_ENABLED: "false"
+      ZIPKIN_ENABLED: "false"
+    mem_limit: 224m
+    depends_on:
+      - user
+      - document
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  # Tùy chọn: chỉ chạy khi bật --profile local-infra
+  postgres:
+    profiles: ["local-infra"]
+    container_name: ocr-postgres
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${USER_DB_USERNAME:-dkd}
+      POSTGRES_PASSWORD: ${USER_DB_PASSWORD:-password}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  rabbitmq:
+    profiles: ["local-infra"]
+    container_name: ocr-rabbitmq
+    image: rabbitmq:3.12-alpine
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+networks:
+  ocr-net:
+    driver: bridge
+
+volumes:
+  postgres_data:

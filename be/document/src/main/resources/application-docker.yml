@@ -1,0 +1,60 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: document
+  datasource:
+    url: ${DOCUMENT_DB_URL:jdbc:postgresql://postgres:5432/document}
+    username: ${DOCUMENT_DB_USERNAME:dkd}
+    password: ${DOCUMENT_DB_PASSWORD:password}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+    show-sql: false
+  zipkin:
+    enabled: ${ZIPKIN_ENABLED:false}
+    base-url: ${ZIPKIN_URL:http://zipkin:9411}
+  rabbitmq:
+    addresses: ${RABBITMQ_URL:rabbitmq:5672}
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka}
+    fetch-registry: ${EUREKA_ENABLED:false}
+    register-with-eureka: ${EUREKA_ENABLED:false}
+
+rabbitmq:
+  exchanges:
+    internal: ${RABBITMQ_EXCHANGE:internal.exchange}
+  queue:
+    document-processing: ${RABBITMQ_PROCESS_QUEUE:document-processing.queue}
+    document-result: ${RABBITMQ_RESULT_QUEUE:document-result.queue}
+  routing-keys:
+    document-processing: ${RABBITMQ_PROCESS_KEY:internal.document.processing-key}
+    document-result: ${RABBITMQ_RESULT_KEY:internal.document.result-key}
+  listener:
+    simple:
+      default-requeue-rejected: false
+
+jwt:
+  signerKey: "${JWT_SIGNER_KEY:0e2e22b863b058b41c523db7531985cf}"
+  valid-duration: ${JWT_VALID_DURATION:600}
+  refreshable-duration: ${JWT_REFRESHABLE_DURATION:1200}
+
+s3:
+  endpoint: ${S3_ENDPOINT:http://rustfs:9000}
+  access-key: ${S3_ACCESS_KEY:rustfsadmin}
+  secret-key: ${S3_SECRET_KEY:rustfsadmin123}
+  bucket: ${S3_BUCKET:ocr-documents}
+  region: ${S3_REGION:us-east-1}

@@ -1,0 +1,197 @@
+# Chạy toàn bộ hệ thống (kể cả OCR Service) trên máy cá nhân bằng 1 lệnh duy nhất:
+#   docker compose -f docker-compose.local.yml up -d --build
+#
+# Truy cập:
+#   - Web App (Frontend):  http://localhost:3000
+#   - API Gateway:         http://localhost:8083
+#   - RabbitMQ Management: http://localhost:15672 (guest / guest)
+#   - RustFS S3 Console:   http://localhost:9001  (rustfsadmin / rustfsadmin123)
+
+services:
+  postgres:
+    container_name: ocr-postgres
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: dkd
+      POSTGRES_PASSWORD: password
+      TZ: Asia/Ho_Chi_Minh
+      PGTZ: Asia/Ho_Chi_Minh
+    volumes:
+      - postgres_local_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dkd"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  rabbitmq:
+    container_name: ocr-rabbitmq
+    image: rabbitmq:3.12-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  rustfs:
+    container_name: ocr-rustfs
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-rustfsadmin123}
+      RUSTFS_OBS_LOGGER_LEVEL: info
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - rustfs_local_data:/data
+      - rustfs_local_logs:/app/logs
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  user:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+      args:
+        MODULE: user
+    container_name: ocr-user
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: "-Xms128m -Xmx384m"
+      USER_DB_URL: jdbc:postgresql://postgres:5432/user
+      USER_DB_USERNAME: dkd
+      USER_DB_PASSWORD: password
+      JWT_SIGNER_KEY: ${JWT_SIGNER_KEY:-0e2e22b863b058b41c523db7531985cf}
+      EUREKA_ENABLED: "false"
+      ZIPKIN_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  document:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+      args:
+        MODULE: document
+    container_name: ocr-document
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: "-Xms128m -Xmx384m"
+      DOCUMENT_DB_URL: jdbc:postgresql://postgres:5432/document
+      DOCUMENT_DB_USERNAME: dkd
+      DOCUMENT_DB_PASSWORD: password
+      RABBITMQ_URL: rabbitmq:5672
+      S3_ENDPOINT: http://rustfs:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-rustfsadmin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-rustfsadmin123}
+      S3_BUCKET: ${S3_BUCKET:-ocr-documents}
+      JWT_SIGNER_KEY: ${JWT_SIGNER_KEY:-0e2e22b863b058b41c523db7531985cf}
+      EUREKA_ENABLED: "false"
+      ZIPKIN_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  apigw:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+      args:
+        MODULE: apigw
+    container_name: ocr-apigw
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: "-Xms128m -Xmx256m"
+      USER_SERVICE_URI: http://user:8080
+      DOCUMENT_SERVICE_URI: http://document:8081
+      CORS_ALLOWED_ORIGINS: "*"
+      JWT_SIGNER_KEY: ${JWT_SIGNER_KEY:-0e2e22b863b058b41c523db7531985cf}
+      EUREKA_ENABLED: "false"
+      ZIPKIN_ENABLED: "false"
+    depends_on:
+      - user
+      - document
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./fe/ocr-fe
+      dockerfile: Dockerfile
+    container_name: ocr-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - apigw
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+  ocr-service:
+    build:
+      context: ./be/ocr-service
+      dockerfile: Dockerfile
+    container_name: ocr-worker
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      S3_ENDPOINT: http://rustfs:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-rustfsadmin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-rustfsadmin123}
+      S3_BUCKET: ${S3_BUCKET:-ocr-documents}
+      USE_GPU: "false"
+      MAX_IMAGE_SIZE: "2000"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ocr_paddle_cache:/root/.paddleocr
+      - ocr_torch_cache:/root/.cache
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      rustfs:
+        condition: service_started
+    networks:
+      - ocr-net
+    restart: unless-stopped
+
+networks:
+  ocr-net:
+    driver: bridge
+
+volumes:
+  postgres_local_data:
+  rustfs_local_data:
+  rustfs_local_logs:
+  ocr_paddle_cache:
+  ocr_torch_cache:

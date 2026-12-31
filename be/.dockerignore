@@ -1,0 +1,7 @@
+ocr-service/
+**/target/
+.idea/
+.git/
+*.png
+*.jpg
+.env

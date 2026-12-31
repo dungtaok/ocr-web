@@ -1,0 +1,54 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: document
+  datasource:
+    password: password
+    url: jdbc:postgresql://localhost:5432/document
+    username: dkd
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  zipkin:
+    base-url: http://localhost:9411
+  rabbitmq:
+    addresses: localhost:5672
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    fetch-registry: true
+    register-with-eureka: true
+rabbitmq:
+  exchanges:
+    internal: internal.exchange
+  queue:
+    document-processing: document-processing.queue
+    document-result: document-result.queue
+  routing-keys:
+    document-processing: internal.document.processing-key
+    document-result: internal.document.result-key
+  listener:
+    simple:
+      default-requeue-rejected: false
+jwt:
+  signerKey: "0e2e22b863b058b41c523db7531985cf"
+  valid-duration : 600 #second
+  refreshable-duration : 1200 #second
+
+s3:
+  endpoint: ${S3_ENDPOINT:http://localhost:9000}
+  access-key: ${S3_ACCESS_KEY:rustfsadmin}
+  secret-key: ${S3_SECRET_KEY:rustfsadmin123}
+  bucket: ${S3_BUCKET:ocr-documents}
+  region: ${S3_REGION:us-east-1}

@@ -1,0 +1,47 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: api-gateway
+  zipkin:
+    enabled: ${ZIPKIN_ENABLED:false}
+    base-url: ${ZIPKIN_URL:http://zipkin:9411}
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "${CORS_ALLOWED_ORIGINS:*}"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: user
+          uri: ${USER_SERVICE_URI:http://user:8080}
+          predicates:
+            - Path=/api/users/**, /api/users, /api/auth/**, /api/auth
+        - id: document
+          uri: ${DOCUMENT_SERVICE_URI:http://document:8081}
+          predicates:
+            - Path=/api/documents/**, /api/documents
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka}
+    fetch-registry: ${EUREKA_ENABLED:false}
+    register-with-eureka: ${EUREKA_ENABLED:false}
+
+jwt:
+  signerKey: "${JWT_SIGNER_KEY:0e2e22b863b058b41c523db7531985cf}"
+  valid-duration: ${JWT_VALID_DURATION:600}
+  refreshable-duration: ${JWT_REFRESHABLE_DURATION:1200}

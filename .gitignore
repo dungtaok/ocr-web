@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Java / Maven
+**/target/
+*.jar
+*.war
+*.class
+
+# Node / Frontend
+**/node_modules/
+**/dist/
+*.log
+vite-dev.*.log
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
