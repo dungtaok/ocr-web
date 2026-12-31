@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tài khoản Cá nhân - OCR Pro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b7c4ff",
+                        "primary-container": "#0052ff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434656",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-tint": "#004ced",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001452",
+                        "surface-container-high": "#dce9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-container": "#006e95",
+                        "on-tertiary-container": "#caeaff",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "primary": "#003ec7",
+                        "primary-fixed": "#dde1ff",
+                        "on-background": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-fixed": "#dae2fd",
+                        "outline-variant": "#c3c5d9",
+                        "on-secondary-container": "#5c647a",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#565e74",
+                        "tertiary": "#005474",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-container": "#dfe3ff",
+                        "outline": "#737688",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "inverse-primary": "#b7c4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "max-content-width": "1440px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sidebar-width": "260px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "code-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-nav-border {
+            border-left-width: 4px;
+        }
+
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- Top App Bar -->
+    <header
+        class="fixed top-0 right-0 h-16 w-[calc(100%-260px)] bg-surface border-b border-outline-variant flex justify-between items-center px-lg z-40">
+        <div class="flex items-center">
+            <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Cài đặt tài khoản</h2>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="hover:bg-surface-container-high rounded-full p-2 transition-all active:scale-95">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="hover:bg-surface-container-high rounded-full p-2 transition-all active:scale-95">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+                <img alt="User Avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFPXiDhVZP3gxpoF6XxRPtyLr5ApcTiUwWJ9-kI_cVPt7QChbd8TbNDbcD6kA8sUJ5lgX1D_gJlrkEATBdmoS-JxoYQqTo7r_kpL1p0uwVV0r4MwfkBcVg7HeG5t7_UGDtanD9ceCRvBkC2sur8cVN8iLz9tRs4bV-1svvCSG42FrukciwNyllDjI_ihFzwvmJ44rJZwXvVZkh0JlBz6QLW8HqWISfEaqUIz8Qgz4PgwO3gnvjGDjy2n3Iysg22KSAipZWf-vSeKF2" />
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="ml-[260px] pt-16 min-h-screen bg-background">
+        <div class="max-w-[1440px] mx-auto p-lg">
+            <div class="grid grid-cols-12 gap-lg">
+                <!-- Left Column: Personal Info & Language -->
+                <div class="col-span-12 lg:col-span-8 space-y-lg">
+                    <!-- Personal Info Card -->
+                    <section
+                        class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+                        <div class="flex items-center gap-lg mb-8">
+                            <div class="relative group">
+                                <img alt="Profile Picture"
+                                    class="w-24 h-24 rounded-full object-cover border-4 border-surface-container shadow-sm"
+                                    data-alt="A professional business headshot of a corporate executive in a well-lit modern office environment. The lighting is soft and flattering, with a shallow depth of field highlighting the subject. The overall aesthetic is clean, minimalist, and high-quality, fitting a professional enterprise OCR software interface with a palette of soft whites and blues."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQj0YzeAsw9JjZuKyGMOZQYFCI5CRqO4XYr71R5YjCUYvsjbaPFBWujmN9cDGCcTpgNDxLYNcskxw7wyaUMPEzQRY2gCT0p5kmZqaAKkBiXynQdTrVWCAcav9vWxxtURBED8oWgrNEs2rxsZMbiVvciAc563kywKgIoYkMvZbrQF9NJae7Y2Z2hdD5cP6wR63HRKHuqS-44fRIORkYtmJcdDwNHQK36zIOeT2-wsyqOSE3TEGwu2JQ_Kp0eC9vMtz5tHBAkRMLey07" />
+                                <button
+                                    class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full shadow-lg hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                                </button>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-md text-headline-md text-on-surface">Nguyễn Văn A</h3>
+                                <p class="text-on-surface-variant font-body-md text-body-md">Thành viên Premium</p>
+                            </div>
+                        </div>
+                        <div class="space-y-md">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                <div class="flex flex-col gap-xs">
+                                    <label class="text-label-md font-label-md text-on-surface-variant">Tên hiển
+                                        thị</label>
+                                    <input
+                                        class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                                        type="text" value="Nguyễn Văn A" />
+                                </div>
+                                <div class="flex flex-col gap-xs">
+                                    <label class="text-label-md font-label-md text-on-surface-variant">Email</label>
+                                    <input
+                                        class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                                        type="email" value="nguyenvana@ocrpro.com" />
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-xs pt-2">
+                                <label class="text-label-md font-label-md text-on-surface-variant">Mật khẩu</label>
+                                <div class="flex gap-md">
+                                    <input
+                                        class="flex-grow bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md outline-none cursor-not-allowed"
+                                        readonly="" type="password" value="********" />
+                                    <button
+                                        class="px-6 py-2.5 border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary-fixed transition-colors active:scale-95">Thay
+                                        đổi</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- OCR Settings Card -->
+                    <section
+                        class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+                        <div class="flex items-center gap-2 mb-6">
+                            <span class="material-symbols-outlined text-primary">translate</span>
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Cấu hình OCR</h3>
+                        </div>
+                        <div class="flex flex-col gap-xs">
+                            <label class="text-label-md font-label-md text-on-surface-variant">Ngôn ngữ OCR mặc
+                                định</label>
+                            <select
+                                class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all appearance-none">
+                                <option value="vi">Tiếng Việt</option>
+                                <option selected="" value="en">Tiếng Anh (English)</option>
+                                <option value="multi">Tự động phát hiện (Đa ngôn ngữ)</option>
+                                <option value="jp">Tiếng Nhật (日本語)</option>
+                            </select>
+                            <p class="text-xs text-on-surface-variant mt-1">Cài đặt này sẽ áp dụng cho tất cả các bản
+                                quét mới trừ khi được thay đổi thủ công.</p>
+                        </div>
+                    </section>
+                </div>
+                <!-- Right Column: Stats & Actions -->
+                <div class="col-span-12 lg:col-span-4 space-y-lg">
+                    <!-- Stats Card -->
+                    <section
+                        class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg overflow-hidden relative">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-2xl">
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-6">Thống kê sử dụng</h3>
+                        <div class="space-y-6">
+                            <div class="flex flex-col gap-2">
+                                <div class="flex justify-between items-end">
+                                    <span class="text-on-surface-variant font-label-md text-label-md">Tổng số ảnh đã
+                                        quét</span>
+                                    <span class="text-primary font-bold font-headline-md text-headline-md">1,284</span>
+                                </div>
+                                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                    <div class="bg-primary h-full w-[65%] rounded-full"></div>
+                                </div>
+                                <p class="text-xs text-on-surface-variant text-right">65% hạn ngạch tháng</p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <div class="flex justify-between items-end">
+                                    <span class="text-on-surface-variant font-label-md text-label-md">Dung lượng lưu
+                                        trữ</span>
+                                    <span class="text-primary font-bold font-body-lg text-body-lg">4.2 GB / 10 GB</span>
+                                </div>
+                                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                    <div class="bg-tertiary h-full w-[42%] rounded-full"></div>
+                                </div>
+                                <div class="flex justify-between items-center mt-1">
+                                    <span class="text-[10px] uppercase tracking-wider font-bold text-tertiary">Sử dụng
+                                        ổn định</span>
+                                    <span class="font-code-sm text-code-sm text-on-surface-variant">42%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-outline-variant flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-green-600"
+                                    style="font-variation-settings: 'FILL' 1;">verified</span>
+                                <span class="text-label-md font-label-md text-on-surface-variant">Tài khoản đã xác
+                                    thực</span>
+                            </div>
+                            <span class="font-code-sm text-code-sm text-primary">ID: #99021</span>
+                        </div>
+                    </section>
+                    <!-- Save Action -->
+                    <div class="flex flex-col gap-md">
+                        <button
+                            class="w-full py-4 bg-primary text-white font-headline-md text-headline-md rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-98 transition-all flex items-center justify-center gap-3">
+                            <span class="material-symbols-outlined">save</span>
+                            Lưu thay đổi
+                        </button>
+                        <button
+                            class="w-full py-4 bg-transparent text-on-surface-variant border border-outline-variant font-label-md text-label-md rounded-xl hover:bg-surface-container transition-colors">
+                            Hủy bỏ
+                        </button>
+                    </div>
+                    <!-- Promo/Help Card -->
+                    <div class="p-lg rounded-xl bg-primary-container text-white overflow-hidden relative group">
+                        <div class="relative z-10">
+                            <h4 class="font-bold mb-2">Cần thêm dung lượng?</h4>
+                            <p class="text-sm opacity-90 mb-4">Nâng cấp lên gói Enterprise để nhận không giới hạn lượt
+                                quét và bộ nhớ đám mây.</p>
+                            <button
+                                class="bg-white text-primary px-4 py-2 rounded-lg font-bold text-sm hover:bg-opacity-90 transition-all">Nâng
+                                cấp ngay</button>
+                        </div>
+                        <span
+                            class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 rotate-12 group-hover:rotate-0 transition-transform duration-500">cloud_upload</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Micro-interaction for input focus effects
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+
+        // Simple save feedback simulation
+        const saveBtn = document.querySelector('button.bg-primary');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                const originalContent = saveBtn.innerHTML;
+                saveBtn.innerHTML = `<span class="material-symbols-outlined animate-spin">refresh</span> Đang lưu...`;
+                saveBtn.disabled = true;
+
+                setTimeout(() => {
+                    saveBtn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> Đã lưu thành công`;
+                    saveBtn.classList.remove('bg-primary');
+                    saveBtn.classList.add('bg-green-600');
+
+                    setTimeout(() => {
+                        saveBtn.innerHTML = originalContent;
+                        saveBtn.classList.remove('bg-green-600');
+                        saveBtn.classList.add('bg-primary');
+                        saveBtn.disabled = false;
+                    }, 2000);
+                }, 1000);
+            });
+        }
+    </script>
+</body>
+
+</html>

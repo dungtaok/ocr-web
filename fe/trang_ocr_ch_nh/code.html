@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>OCR Pro - Nhận diện văn bản</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b7c4ff",
+                        "primary-container": "#0052ff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434656",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-tint": "#004ced",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001452",
+                        "surface-container-high": "#dce9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-container": "#006e95",
+                        "on-tertiary-container": "#caeaff",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "primary": "#003ec7",
+                        "primary-fixed": "#dde1ff",
+                        "on-background": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-fixed": "#dae2fd",
+                        "outline-variant": "#c3c5d9",
+                        "on-secondary-container": "#5c647a",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#565e74",
+                        "tertiary": "#005474",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-container": "#dfe3ff",
+                        "outline": "#737688",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "inverse-primary": "#b7c4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "max-content-width": "1440px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sidebar-width": "260px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "code-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-nav-border {
+            border-left: 4px solid #003ec7;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <!-- Sidebar -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between py-6 z-50">
+        <div>
+            <div class="px-6 mb-10 flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined"
+                        style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+                </div>
+                <div>
+                    <h1 class="font-headline-md text-headline-md font-bold text-primary">OCR Pro</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-outline font-bold">Enterprise Edition</p>
+                </div>
+            </div>
+            <nav class="space-y-1">
+                <a class="flex items-center gap-3 px-4 py-3 text-primary bg-surface-container border-l-4 border-primary font-bold transition-all duration-200"
+                    href="#">
+                    <span class="material-symbols-outlined"
+                        style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+                    <span>OCR</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>Lịch sử</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">person</span>
+                    <span>Tài khoản</span>
+                </a>
+            </nav>
+        </div>
+        <div class="px-2">
+            <button
+                class="w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-error-container hover:text-on-error-container rounded-lg transition-colors">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Đăng xuất</span>
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <div class="ml-[260px] min-h-screen flex flex-col">
+        <!-- Top Bar -->
+        <header
+            class="h-16 flex justify-between items-center px-lg bg-surface border-b border-outline-variant sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <h2 class="font-headline-md text-headline-md text-on-surface">Nhận diện văn bản (OCR)</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+                    <img alt="User Avatar" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzY7BPvqmRVY-fXR0liObl0Dh9CG1XW8dj_V_0AF8iuwkHd3CU7VdL7FupWk6a9wc4uRudxEq8NeVrtxJ2qgRYxzZruoTbWlL63Jo5cpI9Q3jR734uUqtDy2Nn5zTxfbv8ev7YiDr7MUxwnOqIMvIrOHqKI3NDzq6cATgeEA7JIMvRyEAdv13lnI9hNi3v_ZWq-UX_BstBunXPUDgsjEp9II9KqDQHaL8e3ZUjPCKupmNYGSyjNCd5xw-tbrARow1pbPe2yxLsFIWV" />
+                </div>
+            </div>
+        </header>
+        <!-- Canvas -->
+        <div class="p-lg flex-1 overflow-auto custom-scrollbar">
+            <!-- Upload Section (Visible when no image) -->
+            <section class="max-w-4xl mx-auto py-12" id="upload-section">
+                <div
+                    class="bg-surface-container-lowest border-2 border-dashed border-outline-variant rounded-xl p-12 text-center flex flex-col items-center justify-center transition-all hover:border-primary group">
+                    <div
+                        class="w-20 h-20 bg-surface-container-low rounded-full flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors">
+                        <span class="material-symbols-outlined text-primary text-5xl">photo_camera</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tải ảnh lên để bắt đầu</h3>
+                    <p class="text-on-surface-variant mb-8 max-w-sm mx-auto">Kéo và thả hình ảnh vào đây hoặc click để
+                        chọn tệp từ máy tính của bạn. Hỗ trợ JPG, PNG, WEBP.</p>
+                    <input accept="image/*" class="hidden" id="file-input" type="file" />
+                    <button
+                        class="bg-primary text-on-primary px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary-container/20"
+                        onclick="document.getElementById('file-input').click()">
+                        <span class="material-symbols-outlined">upload_file</span>
+                        Chọn ảnh từ máy tính
+                    </button>
+                </div>
+            </section>
+            
+
+            <section class="hidden max-w-[1400px] mx-auto space-y-6" id="results-section">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <button class="p-2 hover:bg-surface-container rounded-full transition-colors"
+                            onclick="resetUI()">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                        </button>
+                        <h3 class="font-headline-md text-headline-md">Kết quả phân tích</h3>
+                        <span
+                            class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-xs font-bold rounded-full">98%
+                            Match</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="relative inline-block text-left">
+                            <button
+                                class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all"
+                                id="download-btn">
+                                <span class="material-symbols-outlined">download</span>
+                                Tải về
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[calc(100vh-220px)]">
+                    <!-- Original Image Column -->
+                    <div
+                        class="bg-surface-container-low rounded-xl border border-outline-variant overflow-hidden flex flex-col">
+                        <div
+                            class="px-4 py-3 border-b border-outline-variant bg-white flex justify-between items-center">
+                            <span class="text-sm font-bold text-on-surface-variant">ẢNH GỐC</span>
+                        </div>
+                        <div class="flex-1 p-8 flex items-center justify-center overflow-auto bg-[#e2e8f0]">
+                            <img alt="OCR Target" class="max-w-full shadow-2xl rounded-sm border border-white"
+                                data-alt="A high-resolution document scan featuring a professional invoice on textured white paper. The scene is illuminated by clean, studio lighting that highlights sharp black typography against a pristine background. The overall aesthetic is corporate, technical, and clean, mirroring an enterprise software interface. The colors are predominantly white, slate grays, and subtle blue accents."
+                                id="preview-img" src="" />
+                        </div>
+                    </div>
+                    <!-- OCR Result Column -->
+                    <div class="bg-white rounded-xl border border-outline-variant flex flex-col shadow-sm">
+                        <div class="px-4 py-3 border-b border-outline-variant flex justify-between items-center">
+                            <span class="text-sm font-bold text-on-surface-variant">VĂN BẢN TRÍCH XUẤT</span>
+                            <div class="flex gap-4">
+                                <button class="text-xs text-primary font-bold flex items-center gap-1 hover:underline"
+                                    onclick="copyText()">
+                                    <span class="material-symbols-outlined text-sm">content_copy</span> Copy
+                                </button>
+                                <span class="text-xs text-outline font-medium">152 Từ • 1.2k Ký tự</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 p-6 relative">
+                            <textarea
+                                class="w-full h-full resize-none border-none focus:ring-0 font-body-md text-on-surface leading-relaxed p-0 custom-scrollbar"
+                                id="result-text" spellcheck="false">CÔNG TY CỔ PHẦN CÔNG NGHỆ OCR PRO
+Địa chỉ: 123 Đường Công Nghệ, Quận 1, TP. Hồ Chí Minh
+Mã số thuế: 0102345678
+
+HÓA ĐƠN DỊCH VỤ PHẦN MỀM
+Số: HD-2023-9981
+Ngày: 24/05/2024
+
+Khách hàng: Nguyễn Văn A
+Nội dung: Gói đăng ký Enterprise (12 tháng)
+
+Chi tiết thanh toán:
+1. Phí bản quyền: 12.000.000 VNĐ
+2. Thuế VAT (10%): 1.200.000 VNĐ
+
+TỔNG CỘNG: 13.200.000 VNĐ
+(Mười ba triệu hai trăm nghìn đồng chẵn)
+
+Trân trọng cảm ơn quý khách!
+-----------------------------------
+Đã ký bởi: OCR PRO CLOUD SERVICE</textarea>
+                        </div>
+                        <div
+                            class="px-4 py-2 border-t border-outline-variant bg-surface-container-low flex items-center justify-between">
+                            <div class="flex gap-4 text-xs font-code-sm text-outline">
+                                <span>UTF-8</span>
+                                <span>CONFIDENCE: 0.992</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                <span class="text-[10px] font-bold uppercase text-green-600">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script>
+        // Simulate file upload and state change
+        const fileInput = document.getElementById('file-input');
+        const uploadSection = document.getElementById('upload-section');
+        const resultsSection = document.getElementById('results-section');
+        const previewImg = document.getElementById('preview-img');
+
+        fileInput.addEventListener('change', function (e) {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+
+                // Show loading state (simple mockup)
+                const btn = e.target.previousElementSibling;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Đang xử lý...';
+                btn.classList.add('opacity-50');
+
+                reader.onload = function (event) {
+                    setTimeout(() => {
+                        previewImg.src = event.target.result;
+                        uploadSection.classList.add('hidden');
+                        resultsSection.classList.remove('hidden');
+
+                        // Reset button
+                        btn.innerHTML = originalText;
+                        btn.classList.remove('opacity-50');
+                    }, 1200); // Simulate processing delay
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        function resetUI() {
+            uploadSection.classList.remove('hidden');
+            resultsSection.classList.add('hidden');
+            fileInput.value = '';
+        }
+
+        function copyText() {
+            const textArea = document.getElementById('result-text');
+            textArea.select();
+            document.execCommand('copy');
+
+            // Simple toast notification feedback
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-8 right-8 bg-on-surface text-surface px-6 py-3 rounded-lg shadow-xl z-[100] transition-transform duration-300 transform translate-y-0 flex items-center gap-2';
+            toast.innerHTML = '<span class="material-symbols-outlined text-green-400">check_circle</span> Đã sao chép vào bộ nhớ tạm';
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Drop zone simulation
+        const dropZone = uploadSection.querySelector('div');
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            }, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.add('border-primary', 'bg-surface-container');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.remove('border-primary', 'bg-surface-container');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        });
+    </script>
+</body>
+
+</html>

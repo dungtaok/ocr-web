@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Chi tiết bản quét - OCR Pro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b7c4ff",
+                        "primary-container": "#0052ff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434656",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-tint": "#004ced",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001452",
+                        "surface-container-high": "#dce9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-container": "#006e95",
+                        "on-tertiary-container": "#caeaff",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "primary": "#003ec7",
+                        "primary-fixed": "#dde1ff",
+                        "on-background": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-fixed": "#dae2fd",
+                        "outline-variant": "#c3c5d9",
+                        "on-secondary-container": "#5c647a",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#565e74",
+                        "tertiary": "#005474",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-primary-container": "#dfe3ff",
+                        "outline": "#737688",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "inverse-primary": "#b7c4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "max-content-width": "1440px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sidebar-width": "260px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "code-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .ocr-pane-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .ocr-pane-scroll::-webkit-scrollbar-thumb {
+            background-color: #E2E8F0;
+            border-radius: 10px;
+        }
+
+        .active-nav-indicator {
+            position: absolute;
+            left: 0;
+            width: 3px;
+            height: 24px;
+            background-color: #003ec7;
+        }
+
+        .custom-shadow {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="text-on-surface">
+    <!-- SideNavBar (Shared Component) -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between py-6 z-50">
+        <div>
+            <div class="px-6 mb-10">
+                <h1 class="font-headline-md text-headline-md font-bold text-primary">OCR Pro</h1>
+                <p class="text-on-surface-variant text-sm opacity-70">Enterprise Edition</p>
+            </div>
+            <nav class="flex flex-col gap-1">
+                <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">document_scanner</span>
+                    <span class="font-body-md text-body-md">OCR</span>
+                </a>
+                <a class="relative flex items-center gap-3 px-6 py-3 text-primary bg-surface-container font-bold border-l-4 border-primary transition-transform duration-200 active:scale-98"
+                    href="#">
+                    <span class="material-symbols-outlined">history</span>
+                    <span class="font-body-md text-body-md">Lịch sử</span>
+                </a>
+                <a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-body-md text-body-md">Tài khoản</span>
+                </a>
+            </nav>
+        </div>
+        <div class="px-4">
+            <button
+                class="w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-body-md text-body-md">Đăng xuất</span>
+            </button>
+        </div>
+    </aside>
+    <!-- TopAppBar (Shared Component) -->
+    <header
+        class="fixed top-0 right-0 h-16 w-[calc(100%-260px)] bg-surface border-b border-outline-variant flex justify-between items-center px-lg z-40">
+        <div class="flex items-center gap-4">
+            <button
+                class="hover:bg-surface-container-high rounded-full p-2 transition-all active:scale-95 text-on-surface-variant">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Chi tiết bản quét -
+                invoice_2023_08_15.pdf</h2>
+        </div>
+        <div class="flex items-center gap-3">
+            <button
+                class="hover:bg-surface-container-high rounded-full p-2 transition-all active:scale-95 text-on-surface-variant">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+                class="hover:bg-surface-container-high rounded-full p-2 transition-all active:scale-95 text-on-surface-variant">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <div
+                class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+                <img alt="User Avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpxcVDzTW8TS2q5zHzn5tCty5i03kzip8JczLUUaB2BcZmM8LxseSqY_ItXAVkZH1ZuEtE_6I94CpJ0MZmaa4x317bGv2bqPXAZ1OFLEJjbalm_enN9b1lSoIxNUh02I5kZ5P4RFXC391JNxkixgVlSVHQt4k8V4gaAr8MryWfpOaAAEfY2qndDYmuzfuE2ctJWxQ1RijTam3P4z7AZxCZFqkhmd_vZ3PUKJUV56W7CvxF1PYjTsZVFcJLCkbEWp90pEIISQtTSQ0H" />
+            </div>
+        </div>
+    </header>
+    <!-- Main Workspace -->
+    <main class="ml-[260px] pt-16 min-h-screen p-lg max-w-[1440px]">
+        <!-- Metadata & Actions Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-lg">
+            <div class="flex flex-wrap gap-4">
+                <!-- Status Badge -->
+                <div
+                    class="flex items-center gap-6 px-lg py-3 bg-white border border-outline-variant rounded-xl custom-shadow">
+                    <!-- <div class="flex flex-col">
+                        <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Trạng
+                            thái</span>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                            <span class="text-sm font-medium text-on-surface">Đã xác minh</span>
+                        </div>
+                    </div> -->
+                    <!-- <div class="w-px h-8 bg-outline-variant"></div>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Độ chính
+                            xác</span>
+                        <span class="font-code-sm text-code-sm text-primary font-bold">98.4% Match</span>
+                    </div> -->
+                    <!-- <div class="w-px h-8 bg-outline-variant"></div> -->
+                    <div class="flex flex-col">
+                        <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Ngày
+                            quét</span>
+                        <span class="text-sm font-medium text-on-surface">15/08/2023 14:30</span>
+                    </div>
+                    <div class="w-px h-8 bg-outline-variant"></div>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Định
+                            dạng</span>
+                        <span class="text-sm font-medium text-on-surface">PNG (3.4 MB)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button
+                    class="flex items-center gap-2 px-4 py-2 border border-primary text-primary rounded-lg font-medium hover:bg-surface-container transition-all active:scale-95">
+                    <span class="material-symbols-outlined text-[20px]">content_copy</span>
+                    Sao chép
+                </button>
+                <div class="relative group">
+                    <!-- <button
+                        class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-lg font-medium hover:bg-primary-container transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-[20px]">file_download</span>
+                        Xuất file
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+                    </button> -->
+                    <!-- Simple Dropdown Placeholder -->
+                    <div
+                        class="absolute right-0 top-full mt-2 w-48 bg-white border border-outline-variant rounded-xl shadow-xl hidden group-hover:block z-10 overflow-hidden">
+                        <a class="block px-4 py-3 hover:bg-surface-container text-sm transition-colors" href="#">Xuất
+                            sang PDF</a>
+                        <a class="block px-4 py-3 hover:bg-surface-container text-sm transition-colors border-t border-outline-variant"
+                            href="#">Xuất sang Excel (CSV)</a>
+                        <a class="block px-4 py-3 hover:bg-surface-container text-sm transition-colors border-t border-outline-variant"
+                            href="#">Xuất sang JSON</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- OCR Hybrid Workspace (Two Pane) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg h-[calc(100vh-210px)] min-h-[600px]">
+            <!-- Left Pane: Source Image -->
+            <div class="bg-white border border-outline-variant rounded-xl overflow-hidden flex flex-col custom-shadow">
+                <div
+                    class="px-md py-3 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+                    <span class="text-sm font-bold text-on-surface-variant flex items-center gap-2">
+                        <span class="material-symbols-outlined text-md">image</span>
+                        TÀI LIỆU GỐC
+                    </span>
+                    <!-- <div class="flex items-center gap-2">
+                        <button class="p-1 hover:bg-surface-container rounded transition-colors"><span
+                                class="material-symbols-outlined text-lg">zoom_in</span></button>
+                        <button class="p-1 hover:bg-surface-container rounded transition-colors"><span
+                                class="material-symbols-outlined text-lg">zoom_out</span></button>
+                        <button class="p-1 hover:bg-surface-container rounded transition-colors"><span
+                                class="material-symbols-outlined text-lg">fit_screen</span></button>
+                    </div> -->
+                </div>
+                <div class="flex-1 bg-slate-100 overflow-auto p-4 flex justify-center items-start ocr-pane-scroll">
+                    <img alt="Document Scan" class="max-w-full shadow-2xl rounded-sm border border-outline-variant"
+                        data-alt="A high-quality scan of a detailed modern commercial invoice document. The image shows crisp typography on a clean white paper texture, with technical lines and structured data grids. Soft, even studio lighting emphasizes the document's clarity and professionalism. The background is a minimalist, professional dark slate grey workbench providing high contrast. The mood is precise, technical, and high-performance."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGcurUy1YYBun2NW_TLVsIXTnvVaa9wa8EXuFGEHeIDGrnq1doYPMYJtlayfu48EsRiFDaDQk95sdfKE08ZyE--yPw3Lb-W1L9tFpylQL0PIfEyQGIhv4W-PWCWSfB3UHtoyqS2doh83qkUsRydCMqEtKURl7e69mtOi3pTXvOXj5B_6P1n_ECV8D2W8WjT9kYvr6cNc3G1dGMevIDwZi4efG24m3rCt3vnkrh2IR6SS7F5p2WofcYsTPSRjZ7Y_ZBWTEpOVN_RVp" />
+                </div>
+            </div>
+            <!-- Right Pane: Extracted Text -->
+            <div class="bg-white border border-outline-variant rounded-xl overflow-hidden flex flex-col custom-shadow">
+                <div
+                    class="px-md py-3 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+                    <span class="text-sm font-bold text-on-surface-variant flex items-center gap-2">
+                        <span class="material-symbols-outlined text-md">subject</span>
+                        VĂN BẢN TRÍCH XUẤT
+                    </span>
+                    <span
+                        class="text-[10px] bg-primary text-on-primary px-2 py-0.5 rounded-full font-bold">EDITABLE</span>
+                </div>
+                <div class="flex-1 p-lg ocr-pane-scroll overflow-y-auto font-body-md text-on-surface leading-relaxed">
+                    <div class="max-w-none prose prose-slate">
+                        <!-- <div
+                            class="mb-8 p-4 bg-surface-container-low rounded-lg border border-dashed border-outline-variant">
+                            <p class="text-xs text-on-surface-variant mb-2 font-bold uppercase tracking-widest">Metadata
+                                Block</p>
+                            <div class="grid grid-cols-2 gap-4 font-code-sm text-xs">
+                                <div><span class="opacity-60">ID:</span> #OCR-2023-9912</div>
+                                <div><span class="opacity-60">Engine:</span> NeuralV4-Enterprise</div>
+                            </div>
+                        </div> -->
+                        <h3 class="text-lg font-bold mb-4 border-b-2 border-primary-container inline-block">HÓA ĐƠN DỊCH
+                            VỤ</h3>
+                        <div class="grid grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <p class="text-sm font-bold text-on-surface-variant mb-1">Người nhận:</p>
+                                <p class="font-medium">Công ty TNHH Giải pháp Công nghệ Việt</p>
+                                <p class="text-sm text-on-surface-variant">Số 123, Đường Láng, Đống Đa, Hà Nội</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-on-surface-variant mb-1">Số hóa đơn:</p>
+                                <p class="font-medium font-code-sm">INV-2023-001</p>
+                                <p class="text-sm text-on-surface-variant">Ngày: 15/08/2023</p>
+                            </div>
+                        </div>
+                        <div class="w-full border border-outline-variant rounded-lg overflow-hidden mb-8">
+                            <table class="w-full text-sm">
+                                <thead class="bg-surface-container-low border-b border-outline-variant">
+                                    <tr>
+                                        <th class="px-4 py-2 text-left">Mô tả</th>
+                                        <th class="px-4 py-2 text-right">Đơn giá</th>
+                                        <th class="px-4 py-2 text-right">Số lượng</th>
+                                        <th class="px-4 py-2 text-right">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-outline-variant">
+                                        <td class="px-4 py-3">Bản quyền phần mềm OCR Pro Enterprise</td>
+                                        <td class="px-4 py-3 text-right">25.000.000</td>
+                                        <td class="px-4 py-3 text-right">1</td>
+                                        <td class="px-4 py-3 text-right">25.000.000</td>
+                                    </tr>
+                                    <tr class="border-b border-outline-variant">
+                                        <td class="px-4 py-3">Dịch vụ tích hợp API (Gói 100k requests)</td>
+                                        <td class="px-4 py-3 text-right">15.500.000</td>
+                                        <td class="px-4 py-3 text-right">1</td>
+                                        <td class="px-4 py-3 text-right">15.500.000</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot class="bg-surface-container-low font-bold">
+                                    <tr>
+                                        <td class="px-4 py-3 text-right" colspan="3">Tổng cộng (VNĐ):</td>
+                                        <td class="px-4 py-3 text-right text-primary">40.500.000</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="p-md bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+                    <!-- <div class="flex items-center gap-4 text-xs text-on-surface-variant">
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-[14px]">spellcheck</span> Đã soát lỗi</span>
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-[14px]">history_edu</span> Đã ký số</span>
+                    </div> -->
+                    <!-- <button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        Chỉnh sửa văn bản <span class="material-symbols-outlined text-[18px]">edit</span>
+                    </button> -->
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Simple micro-interactions
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Copy text feedback simulation
+        const copyBtn = document.querySelector('button:has(span:contains("content_copy"))');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const originalContent = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span> Đã chép';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalContent;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>
